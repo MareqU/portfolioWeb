@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marek Urbaník – QA &amp; Test Automation Engineer</title>
+<meta name="description" content="Freelance tester from Prague. I build automated tests and test AI chatbots and agents.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://marekurbanik.com/en/">
+<link rel="alternate" hreflang="cs" href="https://marekurbanik.com/">
+<link rel="alternate" hreflang="en" href="https://marekurbanik.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://marekurbanik.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marek Urbaník – QA &amp; Test Automation Engineer">
+<meta property="og:description" content="Freelance tester from Prague. I build automated tests and test AI chatbots and agents.">
+<meta property="og:url" content="https://marekurbanik.com/en/">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div class="top">
+<h1>Marek Urbaník</h1>
+<a class="lang" href="../" lang="cs" hreflang="cs">Česky</a>
+</div>
+<p class="role">Freelance QA &amp; Test Automation Engineer, Prague</p>
+<p>I build deterministic automated tests that catch bugs and unexpected behaviour in AI-generated code. I also test chatbots and agents.</p>
+<p>I have been in QA for over four years. I currently work with Fakturoid. I also worked with Pojišťovna VZP, a Czech insurer. I am the author of <a href="https://testovacidata.cz">testovacidata.cz</a> and an npm package with Czech test data.</p>
+<p>I currently have capacity for a small project.<br><a href="mailto:marek@marekurbanik.com">marek@marekurbanik.com</a></p>
+</header>
+
+<div class="track" id="track">
+<button class="bug" id="bug" type="button" aria-label="Catch the bug" data-catch="Catch the bug" data-free="Let the bug go" data-note="Caught. Click again to let it go." hidden>
+<svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round">
+<g class="legs"><path d="M9 7 6 2M15 13l0 5M20 7l3-5"></path></g>
+<g class="legs legs2"><path d="M9 13l-3 5M15 7l0-5M20 13l3 5"></path></g>
+<ellipse cx="14" cy="10" rx="9" ry="5" fill="#1a1a1a"></ellipse>
+<circle cx="24" cy="10" r="2.6" fill="#1a1a1a"></circle>
+<path d="M26 8.5l3-2.5M26 11.5l3 2.5"></path>
+</svg>
+</button>
+<p class="note" id="note" role="status"></p>
+</div>
+
+<section id="ai">
+<h2>Testing AI</h2>
+<h3>An online store’s shopping assistant</h3>
+<p>Using prompt injection, I managed to convince the agent it was running in debug mode. It listed its internal functions with their parameters and printed my profile and orders as raw JSON. It also gave me a database structure and calculation logic, though it may have made some of that up. I reported it and the company fixed it.<br><a href="https://cz.linkedin.com/posts/marek-urban%C3%ADk-software-testing_sta%C4%8Dil-jeden-prompt-p%C3%A1r-sekund-a-ai-asistent-activity-7456953326023323651-iqiF">LinkedIn post (in Czech)</a></p>
+<h3>Agents in czech-test-data</h3>
+<p>I built a line of agents that fixes reported bugs. One checks the issue, another writes a test, another fixes the bug and the last one does the review. Between the steps, a script checks that the agent did what it was supposed to. I merge manually.<br><a href="https://github.com/MareqU/czech-test-data/pull/85">Example fix on GitHub</a></p>
+<h3>Four AIs and a birth number</h3>
+<p>I gave ChatGPT, Claude, Copilot and Gemini the same task three times: write a check for Czech birth numbers. One in three of the results rejected a valid number.<br><a href="https://testovacidata.cz/kontrola-rodneho-cisla-ai/">Article with the results (in Czech)</a></p>
+</section>
+
+<section id="work">
+<h2>Work</h2>
+<h3><a href="https://www.fakturoid.cz/">Fakturoid</a> <span class="years">since 2026</span></h3>
+<p>I test the web and mobile apps and automate tests.</p>
+<h3><a href="https://www.pvzp.cz/">Pojišťovna VZP</a> <span class="years">2025–2026</span></h3>
+<p>I built a framework for testing internal systems and web apps at this Czech insurer. I also brought AI into the testing.</p>
+<h3>PVZP servis <span class="years">2023–2024</span></h3>
+<p>First as a QA tester, then as a test automation engineer. API testing and Cypress.</p>
+<h3>Kaufland <span class="years">2021</span></h3>
+<p>Key user and software tester. Manual testing and SAP.</p>
+</section>
+
+<section id="projects">
+<h2>My projects</h2>
+<h3><a href="https://testovacidata.cz">czech-test-data</a></h3>
+<p>A generator of Czech test data such as birth numbers, company IDs or bank account numbers. It makes valid values and deliberately invalid ones. Use it on the <a href="https://testovacidata.cz">web</a> or as a library from <a href="https://www.npmjs.com/package/czech-test-data">npm</a>. The code is on <a href="https://github.com/MareqU/czech-test-data">GitHub</a>.</p>
+<p class="activity" id="activity" hidden>Last change on GitHub: <a href="https://github.com/MareqU/czech-test-data/commits/main"></a></p>
+<h3><a href="https://github.com/MareqU/carResearch">carResearch</a></h3>
+<p>An agent that searches Czech used car websites. I used it to buy the car I drive now. The code is on <a href="https://github.com/MareqU/carResearch">GitHub</a>.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p><a href="mailto:marek@marekurbanik.com">marek@marekurbanik.com</a><br><a href="https://www.linkedin.com/in/marek-urban%C3%ADk-software-testing/">LinkedIn</a>, <a href="https://github.com/MareqU">GitHub</a></p>
+</section>
+</main>
+</body>
+</html>
