@@ -1,443 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="cs">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<script>try{document.documentElement.lang=localStorage.getItem('lang')||(/^(cs|sk)/i.test(navigator.language)?'cs':'en')}catch(e){}</script>
-<title data-cs="Marek Urbaník – QA a automatizace testů">Marek Urbaník – QA & test automation</title>
-<meta name="description" content="Marek Urbaník — QA & Test Automation Engineer in Prague. Cypress, Playwright, TypeScript, CI/CD and AI agents in the QA workflow."/>
-<meta name="theme-color" content="#060608"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,300..800;1,300..800&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marek Urbaník – QA &amp; Test Automation Engineer</title>
+<meta name="description" content="Tester na volné noze z Prahy. Stavím automatické testy a testuju AI chatboty a agenty.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://marekurbanik.com/">
+<link rel="alternate" hreflang="cs" href="https://marekurbanik.com/">
+<link rel="alternate" hreflang="en" href="https://marekurbanik.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://marekurbanik.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marek Urbaník – QA &amp; Test Automation Engineer">
+<meta property="og:description" content="Tester na volné noze z Prahy. Stavím automatické testy a testuju AI chatboty a agenty.">
+<meta property="og:url" content="https://marekurbanik.com/">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
 </head>
 <body>
-
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-<!-- NAV -->
-<header class="nav">
-  <a class="nav-logo" href="#home">mu<span>/</span>qa</a>
-  <nav class="nav-links" aria-label="Main">
-    <a href="#about"><span lang="en">About</span><span lang="cs">O mně</span></a>
-    <a href="#stack"><span lang="en">Stack</span><span lang="cs">Nástroje</span></a>
-    <a href="#services"><span lang="en">Services</span><span lang="cs">Služby</span></a>
-    <a href="#projects"><span lang="en">Projects</span><span lang="cs">Projekty</span></a>
-    <a href="#contact"><span lang="en">Get in touch</span><span lang="cs">Ozvěte se</span></a>
-  </nav>
-  <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / Přepnout jazyk">
-    <span data-l="en">EN</span><span data-l="cs">CZ</span>
-  </button>
-  <a class="nav-status" href="#contact">
-    <span class="status-dot"></span>
-    <span class="nav-status-text"><span lang="en">Fully booked</span><span lang="cs">Plně vytížený</span></span>
-  </a>
-  <button class="nav-burger" id="navBurger" aria-label="Open menu">
-    <span></span><span></span>
-  </button>
+<main>
+<header>
+<div class="top">
+<h1>Marek Urbaník</h1>
+<a class="lang" href="en/" lang="en" hreflang="en">English</a>
+</div>
+<p class="role">QA &amp; Test Automation Engineer na volné noze, Praha</p>
+<p>Stavím deterministické automatické testy, které zachytí chyby a&nbsp;odchylky v&nbsp;chování kódu generovaného AI. Taky se věnuju testování chatbotů a&nbsp;agentů.</p>
+<p>QA se věnuju přes čtyři roky. Dnes ve Fakturoidu, zkušenosti mám i&nbsp;z&nbsp;Pojišťovny VZP. Jsem autorem <a href="https://testovacidata.cz">testovacidata.cz</a> a&nbsp;npm balíčku s&nbsp;českými testovacími daty.</p>
+<p>Aktuálně mám kapacitu na menší projekt.<br><a href="mailto:marek@marekurbanik.com">marek@marekurbanik.com</a></p>
 </header>
 
-<div class="nav-mobile" id="navMobile">
-  <a href="#about"><i>01</i><span lang="en">About</span><span lang="cs">O mně</span></a>
-  <a href="#stack"><i>02</i><span lang="en">Stack</span><span lang="cs">Nástroje</span></a>
-  <a href="#services"><i>03</i><span lang="en">Services</span><span lang="cs">Služby</span></a>
-  <a href="#projects"><i>04</i><span lang="en">Projects</span><span lang="cs">Projekty</span></a>
-  <a href="#contact"><i>05</i><span lang="en">Get in touch</span><span lang="cs">Ozvěte se</span></a>
-  <div class="nav-mobile-status"><span class="status-dot"></span><span lang="en">Fully booked · Fakturoid &amp; Pojišťovna VZP</span><span lang="cs">Plně vytížený · Fakturoid a Pojišťovna VZP</span></div>
+<div class="track" id="track">
+<button class="bug" id="bug" type="button" aria-label="Chytit brouka" data-catch="Chytit brouka" data-free="Pustit brouka" data-note="Chycený. Dalším kliknutím ho pustíte." hidden>
+<svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round">
+<g class="legs"><path d="M9 7 6 2M15 13l0 5M20 7l3-5"></path></g>
+<g class="legs legs2"><path d="M9 13l-3 5M15 7l0-5M20 13l3 5"></path></g>
+<ellipse cx="14" cy="10" rx="9" ry="5" fill="#1a1a1a"></ellipse>
+<circle cx="24" cy="10" r="2.6" fill="#1a1a1a"></circle>
+<path d="M26 8.5l3-2.5M26 11.5l3 2.5"></path>
+</svg>
+</button>
+<p class="note" id="note" role="status"></p>
 </div>
 
-<main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-grid"></div>
-    <div class="blob blob-a"></div>
-    <div class="blob blob-b"></div>
-  </div>
-
-  <div class="hero-inner">
-    <div class="hero-main">
-      <div class="hero-meta">
-        <span class="mono"><span lang="en">QA &amp; test automation</span><span lang="cs">QA a automatizace testů</span></span>
-        <span class="mono hero-meta-sep">—</span>
-        <span class="mono"><span lang="en">Prague</span><span lang="cs">Praha</span>, <span id="pragueTime">CZ</span></span>
-      </div>
-
-      <h1 class="hero-name">
-        <span class="hero-name-line" data-scramble>Marek</span>
-        <span class="hero-name-line hero-name-outline" data-scramble>Urbaník</span>
-      </h1>
-
-      <div class="hero-copy">
-        <p class="hero-desc" lang="en">
-          I test web applications. These days AI writes most of the test code. I decide
-          <strong>what needs testing</strong> and how to structure it all, and I check that the tests actually verify something.
-        </p>
-        <p class="hero-desc" lang="cs">
-          Testuju webové aplikace. Kód testů dnes většinou generuje AI, já rozhoduju,
-          <strong>co se má testovat</strong> a jak to celé uspořádat, a kontroluju, že testy opravdu něco ověřují.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects"><span lang="en">View my work</span><span lang="cs">Ukázky práce</span> <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#terminal" id="tryTerminal"><span lang="en">Try the terminal</span><span lang="cs">Zkusit terminál</span></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="terminal" id="terminal">
-      <div class="terminal-bar">
-        <span class="terminal-dots"><i></i><i></i><i></i></span>
-        <span class="terminal-title">marek.spec.ts</span>
-        <span class="terminal-badge">CI</span>
-      </div>
-      <div class="terminal-body" id="terminalBody">
-        <div class="terminal-log" id="terminalLog" aria-live="polite">
-          <div class="t-line t-cmd"><span class="t-prompt">~/marek $</span> <span class="t-typed" data-text="npx playwright test marek.spec.ts">npx playwright test marek.spec.ts</span></div>
-          <div class="t-line t-dim">Running 6 tests using 1 worker</div>
-          <div class="t-line t-gap"></div>
-          <div class="t-line"><span class="t-pass">✓</span><span class="t-name">builds frameworks your team can actually read</span><span class="t-time">1.2s</span></div>
-          <div class="t-line"><span class="t-pass">✓</span><span class="t-name">ships Cypress &amp; Playwright suites into CI/CD</span><span class="t-time">0.9s</span></div>
-          <div class="t-line"><span class="t-pass">✓</span><span class="t-name">finds bugs before your users do</span><span class="t-time">0.4s</span></div>
-          <div class="t-line"><span class="t-pass">✓</span><span class="t-name">writes bug reports devs want to read</span><span class="t-time">0.7s</span></div>
-          <div class="t-line"><span class="t-pass">✓</span><span class="t-name">puts AI agents to work in the QA workflow</span><span class="t-time">1.6s</span></div>
-          <div class="t-line"><span class="t-fail">✘</span><span class="t-name">is available for new projects</span><span class="t-time">0.1s</span></div>
-          <div class="t-line t-gap"></div>
-          <div class="t-line t-err">  Error: expect(status).toBe("available")</div>
-          <div class="t-line t-err-detail">  <span class="t-dim">Expected:</span> <span class="t-pass-text">"available"</span></div>
-          <div class="t-line t-err-detail">  <span class="t-dim">Received:</span> <span class="t-fail-text">"fully booked — Fakturoid, Pojišťovna VZP"</span></div>
-          <div class="t-line t-gap"></div>
-          <div class="t-line t-summary"><span class="t-pass-text">5 passed</span> <span class="t-fail-text">1 failed</span> <span class="t-dim">(5.0s)</span></div>
-        </div>
-        <form class="t-input-line" id="terminalForm" autocomplete="off">
-          <label class="t-prompt" for="terminalInput">~/marek $</label>
-          <input class="t-input" id="terminalInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type 'help'" aria-label="Terminal command"/>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker"></div>
-  </div>
+<section id="ai">
+<h2>Testování AI</h2>
+<h3>Nákupní asistent e-shopu</h3>
+<p>Pomocí prompt injection se mi povedlo agenta přesvědčit, že běží v&nbsp;debug módu. Vypsal mi své interní funkce i&nbsp;s&nbsp;parametry a&nbsp;můj profil s&nbsp;objednávkami jako surový JSON. K&nbsp;tomu strukturu databáze a&nbsp;logiku výpočtů, i&nbsp;když část si mohl vymyslet. Nález jsem nahlásil a&nbsp;provozovatel ho opravil.<br><a href="https://cz.linkedin.com/posts/marek-urban%C3%ADk-software-testing_sta%C4%8Dil-jeden-prompt-p%C3%A1r-sekund-a-ai-asistent-activity-7456953326023323651-iqiF">Příspěvek na LinkedInu</a></p>
+<h3>Agenti v&nbsp;czech-test-data</h3>
+<p>Postavil jsem linku agentů, která opravuje nahlášené chyby. Jeden zkontroluje zadání, další napíše test, další chybu opraví a&nbsp;poslední udělá review. Mezi kroky skript ověří, že agent udělal, co měl. Merge dělám manuálně.<br><a href="https://github.com/MareqU/czech-test-data/pull/85">Ukázka opravy na GitHubu</a></p>
+<h3>Čtyři AI a&nbsp;rodné číslo</h3>
+<p>ChatGPT, Claude, Copilot a&nbsp;Gemini ode mě dostaly třikrát stejné zadání: napsat kontrolu rodného čísla. Každý třetí kód odmítl platné rodné číslo.<br><a href="https://testovacidata.cz/kontrola-rodneho-cisla-ai/">Článek s&nbsp;výsledky</a></p>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-head" data-reveal>
-    <span class="section-num">01 / <span lang="en">About</span><span lang="cs">O mně</span></span>
-    <h2 class="section-title"><span lang="en">Who I am</span><span lang="cs">Kdo jsem</span></h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-text" data-reveal>
-      <p class="about-lead" lang="en">
-        I've been in testing for over three years, mostly automation.
-      </p>
-      <p class="about-lead" lang="cs">
-        Testování se věnuju přes tři roky, hlavně automatizaci.
-      </p>
-      <p lang="en">
-        These days I generate most of the code with <strong>AI agents</strong>. My part is deciding what to test,
-        structuring the tests so they're still workable a few years from now, and reviewing the generated code.
-        AI is happy to write a test that passes even when the app is broken.
-      </p>
-      <p lang="cs">
-        Většinu kódu dnes generuju pomocí <strong>AI agentů</strong>. Sám řeším,
-        co testovat, jak testy uspořádat, aby se s nimi dalo pracovat i za pár let, a vygenerovaný kód
-        kontroluju. AI totiž ráda napíše test, který projde, i když aplikace nefunguje.
-      </p>
-
-      <div class="stats">
-        <div class="stat"><span class="stat-num">3</span><span class="stat-suffix">+</span><span class="stat-label"><span lang="en">Years in QA</span><span lang="cs">Let v QA</span></span></div>
-        <div class="stat"><span class="stat-num">2</span><span class="stat-label"><span lang="en">Current projects</span><span lang="cs">Aktuální projekty</span></span></div>
-        <div class="stat"><span class="stat-num"><span class="bug" data-bug="nan"><span class="bug-wrong">NaN</span><span class="bug-right">0</span></span></span><span class="stat-label"><span lang="en">Flaky tests tolerated</span><span lang="cs">Tolerovaných flaky testů</span></span></div>
-      </div>
-    </div>
-
-    <aside class="about-side" data-reveal>
-      <div class="now-card spot">
-        <div class="now-head">
-          <span class="section-num"><span lang="en">Where I work now</span><span lang="cs">Kde teď pracuju</span></span>
-          <span class="pill pill-warn"><span class="status-dot"></span><span lang="en">Fully booked</span><span lang="cs">Plně vytížený</span></span>
-        </div>
-        <div class="now-item">
-          <div class="now-name">Fakturoid</div>
-          <div class="now-desc"><span lang="en">Testing and test automation for online invoicing</span><span lang="cs">Testování a automatizace testů online fakturace</span></div>
-        </div>
-        <div class="now-item">
-          <div class="now-name">Pojišťovna VZP</div>
-          <div class="now-desc"><span lang="en">Test automation for internal systems and web apps</span><span lang="cs">Automatizace testů interních systémů a webových aplikací</span></div>
-        </div>
-        <p class="now-note"><span lang="en">Not taking on new projects at the moment.</span><span lang="cs">Nové projekty teď neberu.</span></p>
-      </div>
-
-      <dl class="facts">
-        <div class="fact"><dt><span lang="en">Location</span><span lang="cs">Lokalita</span></dt><dd><span lang="en">Prague, Czech Republic</span><span lang="cs">Praha, Česko</span></dd></div>
-        <div class="fact"><dt><span lang="en">Languages</span><span lang="cs">Jazyky</span></dt><dd><span lang="en">Czech, Slovak, English (B1)</span><span lang="cs">čeština, slovenština, angličtina (B1)</span></dd></div>
-        <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/MareqU" target="_blank" rel="noopener">github.com/MareqU ↗</a></dd></div>
-        <div class="fact"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/marek-urban%C3%ADk-software-testing/" target="_blank" rel="noopener">marek-urbaník ↗</a></dd></div>
-      </dl>
-    </aside>
-  </div>
+<section id="work">
+<h2>Práce</h2>
+<h3><a href="https://www.fakturoid.cz/">Fakturoid</a> <span class="years">od 2026</span></h3>
+<p>Testuju webovou a&nbsp;mobilní aplikaci a&nbsp;automatizuju testy.</p>
+<h3><a href="https://www.pvzp.cz/">Pojišťovna VZP</a> <span class="years">2025–2026</span></h3>
+<p>Postavil jsem tu automatizační framework pro testy interních systémů a&nbsp;webových aplikací. Do testování jsem zapojil i&nbsp;AI.</p>
+<h3>PVZP servis <span class="years">2023–2024</span></h3>
+<p>Nejdřív jako QA tester, potom jako test automation engineer. Testování API a&nbsp;Cypress.</p>
+<h3>Kaufland <span class="years">2021</span></h3>
+<p>Key user a&nbsp;software tester. Manuální testování a&nbsp;SAP.</p>
 </section>
 
-<!-- STACK -->
-<section class="section section-alt" id="stack">
-  <div class="section-head" data-reveal>
-    <span class="section-num">02 / <span lang="en">Stack</span><span lang="cs">Nástroje</span></span>
-    <h2 class="section-title"><span lang="en">Tools &amp; <em>technologies</em></span><span lang="cs">Nástroje a <em>technologie</em></span></h2>
-  </div>
-
-  <div class="bento">
-    <div class="bento-card bento-xl spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Primary</span><span lang="cs">Hlavní</span></span><span class="bento-glyph">{ }</span></div>
-      <div class="bento-name">Playwright</div>
-      <p class="bento-desc" lang="en">My main tool for E2E and API tests. I use fixtures, request context for API calls, and serial mode for tests that depend on each other.</p>
-      <p class="bento-desc" lang="cs">Můj hlavní nástroj na E2E a API testy. Používám fixtures, request context na volání API a serial mode u testů, které na sobě závisí.</p>
-    </div>
-    <div class="bento-card bento-xl spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Primary</span><span lang="cs">Hlavní</span></span><span class="bento-glyph">cy</span></div>
-      <div class="bento-name">Cypress</div>
-      <p class="bento-desc" lang="en">E2E and API tests for web applications. Custom commands, Page Object Model, cy.intercept and CI integration.</p>
-      <p class="bento-desc" lang="cs">E2E a API testy webových aplikací. Vlastní příkazy, Page Object Model, cy.intercept a napojení na CI.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Primary</span><span lang="cs">Hlavní</span></span><span class="bento-glyph">TS</span></div>
-      <div class="bento-name">TypeScript</div>
-      <p class="bento-desc" lang="en">Tests are written in TypeScript, including types for page objects, test data and APIs.</p>
-      <p class="bento-desc" lang="cs">Testy jsou v TypeScriptu, včetně typů pro page objecty, testovací data a API.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Primary</span><span lang="cs">Hlavní</span></span><span class="bento-glyph">⟳</span></div>
-      <div class="bento-name">GitLab CI/CD</div>
-      <p class="bento-desc" lang="en">I set up pipelines so a build with failing tests goes no further, and I look after the test environments.</p>
-      <p class="bento-desc" lang="cs">Nastavuju pipeline tak, aby build s padajícími testy nešel dál, a starám se o testovací prostředí.</p>
-    </div>
-    <div class="bento-card bento-xl spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Other</span><span lang="cs">Další</span></span><span class="bento-glyph">✦</span></div>
-      <div class="bento-name"><span lang="en">AI Agents</span><span lang="cs">AI agenti</span></div>
-      <p class="bento-desc" lang="en">With Claude Code and Playwright MCP I generate most of the tests, map coverage and do research.</p>
-      <p class="bento-desc" lang="cs">S Claude Code a Playwright MCP generuju většinu testů, mapuju pokrytí a dělám rešerše.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Other</span><span lang="cs">Další</span></span><span class="bento-glyph">js</span></div>
-      <div class="bento-name">Node.js</div>
-      <p class="bento-desc" lang="en">Helper scripts and tooling around tests.</p>
-      <p class="bento-desc" lang="cs">Pomocné skripty a nástroje kolem testů.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Other</span><span lang="cs">Další</span></span><span class="bento-glyph">⇄</span></div>
-      <div class="bento-name">Postman / REST</div>
-      <p class="bento-desc" lang="en">Manual API checks and contract testing.</p>
-      <p class="bento-desc" lang="cs">Ruční zkoušení API a kontrola kontraktů.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Other</span><span lang="cs">Další</span></span><span class="bento-glyph bug bug-misalign" data-bug="align">db</span></div>
-      <div class="bento-name">MongoDB</div>
-      <p class="bento-desc" lang="en">Local database in the test environment, where I prepare test data.</p>
-      <p class="bento-desc" lang="cs">Lokální databáze v testovacím prostředí, kde si chystám testovací data.</p>
-    </div>
-    <div class="bento-card spot" data-reveal>
-      <div class="bento-top"><span class="bento-tag"><span lang="en">Other</span><span lang="cs">Další</span></span><span class="bento-glyph">$_</span></div>
-      <div class="bento-name">Linux / Git</div>
-      <p class="bento-desc" lang="en">Everyday terminal work, environment setup and Git.</p>
-      <p class="bento-desc" lang="cs">Běžná práce v terminálu, nastavování prostředí a Git.</p>
-    </div>
-  </div>
+<section id="projects">
+<h2>Moje projekty</h2>
+<h3><a href="https://testovacidata.cz">czech-test-data</a></h3>
+<p>Generátor českých testovacích dat, třeba rodných čísel, IČO nebo čísel účtů. Umí platná i&nbsp;schválně chybná. Dá se používat na <a href="https://testovacidata.cz">webu</a> nebo jako knihovna z&nbsp;<a href="https://www.npmjs.com/package/czech-test-data">npm</a>. Kód je na <a href="https://github.com/MareqU/czech-test-data">GitHubu</a>.</p>
+<p class="activity" id="activity" hidden>Poslední změna na GitHubu: <a href="https://github.com/MareqU/czech-test-data/commits/main"></a></p>
+<h3><a href="https://github.com/MareqU/carResearch">carResearch</a></h3>
+<p>Agent, který prochází české weby s&nbsp;ojetými auty. Koupil jsem s&nbsp;ním auto, kterým teď jezdím. Kód je na <a href="https://github.com/MareqU/carResearch">GitHubu</a>.</p>
 </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="section-head" data-reveal>
-    <span class="section-num"><span class="bug" data-bug="number"><span class="bug-wrong">02</span><span class="bug-right">03</span></span> / <span lang="en">Services</span><span lang="cs">Služby</span></span>
-    <h2 class="section-title"><span lang="en">What I <em>do</em></span><span lang="cs">Co <em>dělám</em></span></h2>
-  </div>
-
-  <div class="services">
-    <div class="service spot" data-reveal>
-      <span class="service-num">01</span>
-      <h3 class="service-name"><span lang="en">Test Automation</span><span lang="cs">Automatizace testů</span></h3>
-      <p class="service-desc" lang="en">I’ll design test automation from scratch, or sort out the one you already have.</p>
-      <p class="service-desc" lang="cs">Navrhnu automatizaci testů od začátku, nebo dám do pořádku tu, kterou už máte.</p>
-      <ul class="service-list" lang="en">
-        <li>E2E and API tests</li>
-        <li>Framework structure</li>
-        <li>GitLab / GitHub CI integration</li>
-        <li>Test reports</li>
-      </ul>
-      <ul class="service-list" lang="cs">
-        <li>E2E a API testy</li>
-        <li>Struktura frameworku</li>
-        <li>Napojení na GitLab / GitHub CI</li>
-        <li>Reporty z testů</li>
-      </ul>
-    </div>
-    <div class="service spot" data-reveal>
-      <span class="service-num">02</span>
-      <h3 class="service-name"><span lang="en">Manual Testing</span><span lang="cs">Manuální testování</span></h3>
-      <p class="service-desc" lang="en">I click through the app, try edge cases and write up bugs in a way developers are happy to <span class="bug" data-bug="typo"><span class="bug-wrong">raed</span><span class="bug-right">read</span></span>.</p>
-      <p class="service-desc" lang="cs">Proklikám aplikaci, zkouším okrajové případy a chyby popíšu tak, aby je vývojáři rádi <span class="bug" data-bug="typo"><span class="bug-wrong">čelti</span><span class="bug-right">četli</span></span>.</p>
-      <ul class="service-list" lang="en">
-        <li>Exploratory &amp; regression testing</li>
-        <li>Bug reports with steps to reproduce</li>
-        <li>Test scenarios &amp; documentation</li>
-        <li>UAT support</li>
-      </ul>
-      <ul class="service-list" lang="cs">
-        <li>Explorativní a regresní testování</li>
-        <li>Bug reporty s kroky k reprodukci</li>
-        <li>Testovací scénáře a dokumentace</li>
-        <li>Pomoc s UAT</li>
-      </ul>
-    </div>
-    <div class="service spot" data-reveal>
-      <span class="service-num">03</span>
-      <h3 class="service-name"><span lang="en">Testing Audit</span><span lang="cs">Audit testování</span></h3>
-      <p class="service-desc" lang="en">I’ll look at how you test today and write down what I’d change and in what order.</p>
-      <p class="service-desc" lang="cs">Podívám se, jak teď testujete, a sepíšu, co bych změnil a v jakém pořadí.</p>
-      <ul class="service-list" lang="en">
-        <li>Test strategy</li>
-        <li>What isn’t covered</li>
-        <li>Tool selection</li>
-        <li>Risk-based test plan</li>
-      </ul>
-      <ul class="service-list" lang="cs">
-        <li>Testovací strategie</li>
-        <li>Co nemáte pokryté</li>
-        <li>Výběr nástrojů</li>
-        <li>Plán testů podle rizik</li>
-      </ul>
-    </div>
-  </div>
+<section id="contact">
+<h2>Kontakt</h2>
+<p><a href="mailto:marek@marekurbanik.com">marek@marekurbanik.com</a><br><a href="https://www.linkedin.com/in/marek-urban%C3%ADk-software-testing/">LinkedIn</a>, <a href="https://github.com/MareqU">GitHub</a></p>
 </section>
-
-<!-- PROJECTS -->
-<section class="section section-alt" id="projects">
-  <div class="section-head" data-reveal>
-    <span class="section-num">04 / <span lang="en">Projects</span><span lang="cs">Projekty</span></span>
-    <h2 class="section-title"><span lang="en">My <em>projects</em></span><span lang="cs">Moje <em>projekty</em></span></h2>
-    <a class="section-link" href="https://github.com/MareqU" target="_blank" rel="noopener">github.com/MareqU ↗</a>
-  </div>
-
-  <div data-reveal>
-    <div class="gh-pulse">
-      <span class="gh-pulse-dot"></span>
-      <span id="ghPulse"><span lang="en">Loading data from GitHub…</span><span lang="cs">Načítám data z GitHubu…</span></span>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-text" data-reveal>
-      <h3 class="project-name">czech-test-data</h3>
-      <div class="gh-repo-meta project-meta" data-repo="czech-test-data"><span class="gh-lang"><i style="--c:#3178c6"></i>TypeScript</span></div>
-      <p lang="en">
-        A generator of Czech test data: birth numbers, IČO, DIČ, bank accounts, IBAN and more.
-        Besides valid values it also gives edge cases and invalid ones, all in one place.
-      </p>
-      <p lang="cs">
-        Generátor českých testovacích dat: rodná čísla, IČO, DIČ, čísla účtů, IBAN a další.
-        Kromě platných hodnot umí i hraniční a nevalidní, vše na jednom místě.
-      </p>
-      <div class="project-actions">
-        <a class="btn btn-primary" href="https://testovacidata.cz" target="_blank" rel="noopener">testovacidata.cz <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="https://www.npmjs.com/package/czech-test-data" target="_blank" rel="noopener">npm ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/MareqU/czech-test-data" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-
-    <div class="ctd" id="ctd" data-reveal>
-      <div class="terminal-bar">
-        <span class="terminal-dots"><i></i><i></i><i></i></span>
-        <span class="terminal-title">czech-test-data</span>
-        <span class="terminal-badge" id="ctdBadge">live</span>
-      </div>
-      <div class="ctd-body">
-        <div class="ctd-label"><span lang="en">Identifier</span><span lang="cs">Identifikátor</span></div>
-        <div class="ctd-ids" id="ctdIds" role="radiogroup" aria-label="Identifier / Identifikátor"></div>
-        <div class="ctd-label"><span lang="en">Value</span><span lang="cs">Hodnota</span></div>
-        <div class="ctd-kinds" id="ctdKinds" role="radiogroup" aria-label="Value / Hodnota"></div>
-
-        <div class="ctd-out" aria-live="polite">
-          <code class="ctd-call" id="ctdCall">cz.ico()</code>
-          <button class="ctd-value" id="ctdValue" type="button" title="Copy / Zkopírovat">74494066</button>
-          <code class="ctd-check" id="ctdCheck">validate.ico(…) → <span class="t-pass-text">{ valid: true }</span></code>
-        </div>
-
-        <div class="ctd-foot">
-          <button class="btn btn-ghost ctd-again" id="ctdAgain" type="button"><span lang="en">Generate another</span><span lang="cs">Vygenerovat další</span> <span aria-hidden="true">↻</span></button>
-          <p class="ctd-note" id="ctdNote"><span lang="en">Generated right in your browser.</span><span lang="cs">Generuje se přímo v prohlížeči.</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="gh-repos project-more">
-    <a class="gh-repo spot" data-reveal data-repo="realworld-app" href="https://github.com/MareqU/realworld-app" target="_blank" rel="noopener">
-      <span class="gh-repo-name"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>realworld-app</span>
-      <span class="gh-repo-desc"><span lang="en">AI-powered Playwright test framework with an autonomous QA agent.</span><span lang="cs">Playwright framework s autonomním AI agentem pro QA.</span></span>
-      <span class="gh-repo-meta"><span class="gh-lang"><i style="--c:#3178c6"></i>TypeScript</span><span class="gh-fork">fork</span></span>
-    </a>
-    <a class="gh-repo spot" data-reveal data-repo="carResearch" href="https://github.com/MareqU/carResearch" target="_blank" rel="noopener">
-      <span class="gh-repo-name"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>carResearch</span>
-      <span class="gh-repo-desc"><span lang="en">Claude Code agent that searches Czech car marketplaces for used cars.</span><span lang="cs">Agent v Claude Code, který hledá ojetá auta na českých autobazarech.</span></span>
-      <span class="gh-repo-meta"></span>
-    </a>
-    <a class="gh-repo gh-repo-all spot" data-reveal href="https://github.com/MareqU" target="_blank" rel="noopener">
-      <span class="gh-repo-name">github.com/MareqU</span>
-      <span class="gh-repo-desc"><span lang="en">Everything else, including this website.</span><span lang="cs">Všechno ostatní, včetně tohoto webu.</span></span>
-      <span class="gh-repo-meta"><span lang="en">All repositories</span><span lang="cs">Všechny repozitáře</span> →</span>
-    </a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-glow" aria-hidden="true"></div>
-  <span class="section-num">05 / <span lang="en">Contact</span><span lang="cs">Kontakt</span></span>
-  <h2 class="contact-title"><span lang="en">Get in<br/><em>touch.</em></span><span lang="cs">Ozvěte<br/><em>se.</em></span></h2>
-  <div class="contact-sub">
-    <span class="pill pill-warn"><span class="status-dot"></span><span lang="en">Fully booked</span><span lang="cs">Plně vytížený</span></span>
-    <p lang="en">
-      I’m currently working for Fakturoid and Pojišťovna VZP and don’t have time for anything else.
-      But if you’d like to talk testing, feel free to write.
-    </p>
-    <p lang="cs">
-      Teď pracuju pro Fakturoid a Pojišťovnu VZP a na nic dalšího nemám čas.
-      Pokud se ale chcete pobavit o testování, klidně napište.
-    </p>
-  </div>
-  <a class="contact-mail" href="mailto:marekurbanik@icloud.com">marekurbanik@icloud.com</a>
-  <div class="contact-links">
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/marek-urban%C3%ADk-software-testing/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn btn-ghost" href="https://github.com/MareqU" target="_blank" rel="noopener">GitHub ↗</a>
-  </div>
-</section>
-
 </main>
-
-<footer class="footer">
-  <span>© <span class="bug" data-bug="year"><span class="bug-wrong">2025</span><span class="bug-right">2026</span></span> Marek Urbaník</span>
-  <span class="footer-run"><span class="t-pass-text">5 passed</span> · <span class="t-fail-text">1 failed</span> · availability</span>
-</footer>
-
-<!-- BUG HUNT -->
-<div class="bughunt" id="bughunt" hidden>
-  <div class="bughunt-panel" id="bughuntPanel">
-    <div class="bughunt-title">Bug hunt</div>
-    <p lang="en">There are <strong>5 bugs</strong> hidden on this page. If you find one, click it.</p>
-    <p lang="cs">Na stránce je schovaných <strong>5 bugů</strong>. Když nějaký najdete, klikněte na něj.</p>
-    <ol class="bughunt-list" id="bughuntList"></ol>
-  </div>
-  <button class="bughunt-btn" id="bughuntBtn" type="button" aria-expanded="false" aria-controls="bughuntPanel">
-    <span class="bughunt-icon" aria-hidden="true">🐞</span>
-    <span><b id="bughuntCount">0</b>/5</span>
-  </button>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="main.js"></script>
 </body>
 </html>
